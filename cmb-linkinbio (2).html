@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>C.M.B. — Carola Martina Bocca</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0d0d0d;
+      --cream: #f5f0e8;
+      --beige: #e8e0d0;
+      --violet: #4a2c6e;
+      --violet-light: #6b3fa0;
+      --gold: #b8973a;
+      --gold-light: #d4af5a;
+      --text-dark: #1a1a1a;
+      --text-light: #f5f0e8;
+    }
+
+    body {
+      background-color: #faf8f4;
+      color: var(--text-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 480px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .monogram {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--violet) 0%, #1a0a30 100%);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .monogram span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--gold-light);
+      letter-spacing: 2px;
+    }
+
+    .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .bio {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #6a6050;
+      max-width: 340px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* Divider */
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 28px auto;
+    }
+
+    /* Section label */
+    .section-label {
+      font-size: 9px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    /* Buttons */
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 18px 24px;
+      text-decoration: none;
+      border: 1px solid rgba(74, 44, 110, 0.2);
+      background: rgba(255,255,255,0.7);
+      color: var(--black);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--gold);
+      transform: scaleY(0);
+      transition: transform 0.3s ease;
+    }
+
+    .btn:hover {
+      background: rgba(74, 44, 110, 0.06);
+      border-color: rgba(74, 44, 110, 0.4);
+      transform: translateX(4px);
+    }
+
+    .btn:hover::before {
+      transform: scaleY(1);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--violet) 0%, #2d1845 100%);
+      border-color: var(--violet-light);
+    }
+
+    .btn.primary:hover {
+      background: linear-gradient(135deg, var(--violet-light) 0%, var(--violet) 100%);
+      border-color: var(--gold);
+    }
+
+    .btn-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-align: left;
+    }
+
+    .btn-title {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--black);
+    }
+
+    .btn-sub {
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: #9a8878;
+      text-transform: none;
+      font-weight: 300;
+    }
+
+    .btn-arrow {
+      font-size: 14px;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    /* Services block */
+    .services {
+      width: 100%;
+      border: 1px solid rgba(74, 44, 110, 0.15);
+      padding: 24px;
+      margin-bottom: 28px;
+      background: rgba(255,255,255,0.6);
+    }
+
+    .services-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .service-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(74, 44, 110, 0.08);
+    }
+
+    .service-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: var(--violet-light);
+      opacity: 0.6;
+      min-width: 24px;
+      line-height: 1;
+    }
+
+    .service-content {}
+
+    .service-name {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 4px;
+    }
+
+    .service-desc {
+      font-size: 11px;
+      color: #7a7060;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* Values */
+    .values {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      margin-bottom: 28px;
+      gap: 8px;
+    }
+
+    .value-item {
+      flex: 1;
+      text-align: center;
+      padding: 16px 8px;
+      border: 1px solid rgba(74, 44, 110, 0.15);
+      background: rgba(255,255,255,0.5);
+    }
+
+    .value-letter {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--violet-light);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .value-word {
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #9a8878;
+    }
+
+    /* Social */
+    .social {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+
+    .social a {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #9a8878;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .social a:hover {
+      color: var(--violet);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+    }
+
+    .footer-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-style: italic;
+      color: #9a8878;
+      margin-bottom: 12px;
+    }
+
+    .footer-copy {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #c0b8a8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="monogram"><span>CMB</span></div>
+      <h1 class="name">Carola Martina Bocca</h1>
+      <p class="tagline">Studio di Direzione Strategica &amp; Editoriale</p>
+      <p class="bio">Aiuto brand già definiti a essere chiari nel messaggio, costanti nella presenza e coinvolgenti nella relazione con la propria comunità.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Chi sono -->
+    <p class="section-label">Inizia da qui</p>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/carolambocca" target="_blank" rel="noopener" class="btn primary">
+        <div class="btn-left">
+          <span class="btn-title">Chi sono</span>
+          <span class="btn-sub">La storia dietro C.M.B.</span>
+        </div>
+        <span class="btn-arrow">→</span>
+      </a>
+
+      <a href="#" class="btn" style="opacity:0.5; pointer-events:none; cursor:default;">
+        <div class="btn-left">
+          <span class="btn-title">Come lavoro</span>
+          <span class="btn-sub">Sito in arrivo — presto online</span>
+        </div>
+        <span class="btn-arrow">→</span>
+      </a>
+
+      <a href="mailto:boccacarola@gmail.com" class="btn">
+        <div class="btn-left">
+          <span class="btn-title">Lavoriamo insieme</span>
+          <span class="btn-sub">Scrivimi — i posti sono limitati</span>
+        </div>
+        <span class="btn-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Servizi -->
+    <p class="section-label">I Servizi</p>
+    <div class="services">
+      <p class="services-title">Cosa faccio per te</p>
+
+      <div class="service-item">
+        <span class="service-num">I</span>
+        <div class="service-content">
+          <p class="service-name">Direzione Creativa</p>
+          <p class="service-desc">Sessione 1:1 di allineamento e chiarezza. Il punto di partenza obbligatorio — dove tutto prende forma.</p>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <span class="service-num">II</span>
+        <div class="service-content">
+          <p class="service-name">Linea Strategica</p>
+          <p class="service-desc">Direzione strategica ed editoriale mensile. Non un piano — una presenza costruita con metodo.</p>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <span class="service-num">III</span>
+        <div class="service-content">
+          <p class="service-name">Cerchio Editoriale</p>
+          <p class="service-desc">Add-on premium per chi vuole costruire una community reale. Connessione, fiducia, appartenenza.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Valori -->
+    <p class="section-label">Il Metodo</p>
+    <div class="values">
+      <div class="value-item">
+        <span class="value-letter">C</span>
+        <span class="value-word">Costanza</span>
+      </div>
+      <div class="value-item">
+        <span class="value-letter">C</span>
+        <span class="value-word">Coerenza</span>
+      </div>
+      <div class="value-item">
+        <span class="value-letter">C</span>
+        <span class="value-word">Coinvolgimento</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Social -->
+    <div class="social">
+      <a href="https://www.instagram.com/c.m.b_studio_official" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/carolambocca" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.tiktok.com/@degree_and_confused" target="_blank" rel="noopener">TikTok</a>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p class="footer-quote">"Postare con intenzione per crescere."</p>
+      <p class="footer-copy">© 2025 C.M.B. Studio · Milano</p>
+    </div>
+
+  </div>
+</body>
+</html>
